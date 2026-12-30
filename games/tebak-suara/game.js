@@ -29,7 +29,7 @@ KZ.game['tebak-suara'] = wadah => {
         await suara.namaHewan(id); if (!hidup) return;
         await suara.puji(); if (!hidup) return;
         nomor < JUMLAH ? tanya() : KZ.selesai(wadah, mulai);
-      } }, KZ.fotoHewan(id));
+      } }, KZ.fotoKecil(id));
       return b;
     }));
     if (nomor === 0 && !await suara.ucap('main/suara-siapa', 'Suara siapa ini?')) return;

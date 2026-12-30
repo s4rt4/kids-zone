@@ -17,6 +17,9 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 :focus-visible { outline: 5px solid var(--tinta); outline-offset: 4px; }
 h1, h2 { margin: 0; line-height: 1.1; text-wrap: balance; }
 img { display: block; }
+.memuat { background-color: #1d2c5e00; border-radius: 50%; animation: memuat .7s .2s ease-in-out infinite alternate; }
+.keping .memuat { --m: #ffffff; }
+@keyframes memuat { from { background-color: color-mix(in srgb, var(--m, #1d2c5e) 8%, transparent); } to { background-color: color-mix(in srgb, var(--m, #1d2c5e) 32%, transparent); } }
 
 /* Warna dasar selama gambar bg-*.webp dimuat */
 #latar { position: fixed; inset: 0; z-index: -1; background: #8fd8f5 center bottom / cover no-repeat; }
@@ -70,4 +73,5 @@ img { display: block; }
 .konfeti { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
 .konfeti i { position: absolute; top: -30px; width: 16px; height: 16px; background: var(--w); animation: hujan 2.8s ease-in forwards; }
 @keyframes hujan { to { transform: translate(var(--g), 110vh) rotate(var(--p)); } }
-@media (prefers-reduced-motion: reduce) { *, *::before { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .memuat { background-color: #1d2c5e26; } }

@@ -15,6 +15,6 @@ for f in sorted((ROOT / "assets-mentah").glob("*.*")):
     else:
         im = im.convert("RGBA"); a = im.getchannel("A")
         if a.getextrema()[0] > 10: print("PERIKSA", f.name, "latarnya tidak transparan"); continue
-        im = im.crop(a.point(lambda v: 255 if v > 20 else 0).getbbox()); im.thumbnail((640, 640), Image.LANCZOS); q = 84
+        im = im.crop(a.point(lambda v: 255 if v > 20 else 0).getbbox()); n = 400 if f.stem.startswith("menu-") else 640; im.thumbnail((n, n), Image.LANCZOS); q = 84
     p = OUT / f"{f.stem}.webp"; im.save(p, quality=q, method=6)
     print("ok ", f.stem, im.size, p.stat().st_size // 1024, "KB")

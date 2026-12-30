@@ -28,7 +28,7 @@ KZ.game.memori = wadah => {
           [a, b].forEach(e => { e.k.classList.remove('buka'); e.k.setAttribute('aria-label', 'Kartu tertutup'); });
           buka = [];
         }
-      } }, el('span.sisi.belakang'), el('span.sisi.depan', {}, KZ.fotoHewan(id)));
+      } }, el('span.sisi.belakang'), el('span.sisi.depan', {}, KZ.fotoKecil(id)));
       return k;
     }));
   }

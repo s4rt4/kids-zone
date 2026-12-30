@@ -3,7 +3,7 @@
   let bersihkan = null, mulai = false;
 
   function splash() {
-    KZ.latar('menu');
+    KZ.latar('menu'); KZ.siapkan(KZ.menu.map(m => 'menu-' + m.id));
     const warna = ['merah', 'kuning', 'biru', 'hijau', 'ungu', 'jingga', 'toska', 'merah'];
     let i = 0;
     const kata = k => el('span.kata', {}, [...k].map(h => {
@@ -52,4 +52,13 @@
   addEventListener('hashchange', rute);
   addEventListener('contextmenu', e => { if (e.target.closest('button, img')) e.preventDefault(); });
   rute();
+
+  // Simpan file di perangkat (sw.js). Di localhost mati supaya perubahan langsung terlihat; coba dengan ?sw
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.search === '?sw')) addEventListener('load', async () => {
+    try {
+      await navigator.serviceWorker.register('sw.js');
+      const { active } = await navigator.serviceWorker.ready;
+      active.postMessage(performance.getEntriesByType('resource').map(r => r.name));
+    } catch (e) { console.warn('Penyimpanan offline tidak aktif:', e); }
+  });
 })();

@@ -9,21 +9,38 @@
     return e;
   };
 
+  // Kelas .memuat menampilkan denyut sampai gambar selesai dimuat
+  const muat = (img, src) => {
+    img.classList.add('memuat');
+    const usai = () => img.classList.remove('memuat');
+    img.addEventListener('load', usai); img.addEventListener('error', usai);
+    img.src = src; if (img.complete && img.naturalWidth) usai();
+    return img;
+  };
+
   // Gambar dari assets/img/{nama}.webp. Selama belum ada, tampil emoji pengganti.
   KZ.gambar = (nama, emoji = '') => {
     const kotak = KZ.el('span.gambar', { 'aria-hidden': 'true' }), img = new Image();
     img.alt = ''; img.draggable = false;
     img.onerror = () => img.replaceWith(KZ.el('span.emoji', {}, emoji));
-    img.src = `assets/img/${nama}.webp`;
+    muat(img, `assets/img/${nama}.webp`);
     kotak.append(img);
     return kotak;
   };
 
-  KZ.fotoHewan = (id, versi = 1) => {
+  // Foto kecil (400 px) untuk kartu dan tombol. Foto besar hanya untuk layar satu hewan.
+  const foto = (id, src, malas) => {
     const img = new Image();
-    img.src = `assets/hewan/${id}_v${versi}.webp`; img.alt = KZ.namaHewan[id]; img.draggable = false;
-    return img;
+    if (malas) img.loading = 'lazy';
+    img.alt = KZ.namaHewan[id]; img.draggable = false;
+    return muat(img, src);
   };
+  KZ.fotoKecil = (id, malas) => foto(id, `assets/hewan/kecil/${id}_v1.webp`, malas);
+  KZ.fotoHewan = (id, versi = 1) => foto(id, `assets/hewan/${id}_v${versi}.webp`);
+
+  // Unduh lebih awal supaya nanti langsung tampil
+  const siap = {};
+  KZ.siapkan = daftar => daftar.forEach(nama => { if (!siap[nama]) (siap[nama] = new Image()).src = `assets/img/${nama}.webp`; });
 
   // Warna dasar dulu, lalu gambar bg-{nama}.webp setelah selesai dimuat
   KZ.latar = nama => {
