@@ -1,0 +1,16 @@
+.tebak-suara { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 14px; padding: 16px var(--tepi) 28px; text-align: center; }
+.bintang { display: flex; gap: 6px; min-height: 56px; align-items: center; padding-left: 64px; }
+.bintang i { width: clamp(34px, 7vmin, 50px); aspect-ratio: 1; background: #1d2c5e66; clip-path: polygon(50% 3%, 63% 35%, 98% 38%, 71% 60%, 80% 95%, 50% 76%, 20% 95%, 29% 60%, 2% 38%, 37% 35%); }
+.bintang i.nyala { background: var(--kuning); animation: muncul .5s cubic-bezier(.3, 1.8, .6, 1); }
+@keyframes muncul { from { transform: scale(0) rotate(-90deg); } }
+.tebak-suara h1 { color: #fff; font-size: clamp(30px, 8vmin, 60px); font-weight: 900; }
+.dengar { display: flex; align-items: center; gap: 16px; padding: 10px 30px 10px 14px; border-radius: 999px; background: var(--kuning); box-shadow: 0 9px 0 var(--kuning-tua); font-size: clamp(22px, 5vmin, 36px); font-weight: 800; }
+.dengar .gambar { width: clamp(64px, 17vmin, 130px); height: clamp(64px, 17vmin, 130px); }
+.dengar.bunyi { animation: denyut .45s ease-in-out infinite alternate; }
+@keyframes denyut { to { transform: scale(1.06); } }
+.jawaban { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.jawaban .kartu { width: min(27vw, 42vh, 280px); padding: 8px; }
+.jawaban .kartu:disabled { opacity: .35; cursor: default; }
+.jawaban .betul { background: var(--hijau); animation: denyut .3s 4 alternate; }
+@media (max-aspect-ratio: 3/4) { .jawaban .kartu { width: min(40vw, 25vh); } }
+@media (max-height: 480px) { .tebak-suara h1 { display: none; } .tebak-suara { gap: 8px; padding-block: 10px 18px; } }

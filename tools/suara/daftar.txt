@@ -1,0 +1,45 @@
+# folder/nama|Teks yang diucapkan   (huruf kecil, angka, tanda - untuk nama)
+# Nama hewan TIDAK di sini: sudah ada di Buku_binatang/sounds/*_v1.mp3
+
+# Splash dan menu
+umum/selamat-datang|Halo! Selamat datang di Kids Zone!
+umum/ayo-main|Ayo main!
+umum/mau-main-apa|Mau main apa hari ini?
+umum/sampai-jumpa|Sampai jumpa lagi!
+menu/hewan|Dunia Hewan
+menu/kendaraan|Dunia Kendaraan
+menu/tebak-suara|Tebak Suara
+menu/memori|Kartu Memori
+
+# Kategori hewan
+kategori/ternak|Hewan ternak
+kategori/peliharaan|Hewan peliharaan
+kategori/padang|Hewan padang rumput
+kategori/hutan|Hewan hutan
+kategori/laut|Hewan laut
+kategori/burung|Burung
+kategori/melata|Reptil, katak, dan serangga
+
+# Kendaraan
+kendaraan/truk|Truk
+kendaraan/kereta|Kereta api
+kendaraan/pesawat|Pesawat terbang
+kendaraan/helikopter|Helikopter
+kendaraan/perahu-layar|Perahu layar
+kendaraan/bus|Bus
+kendaraan/skuter|Skuter
+kendaraan/mobil|Mobil
+kendaraan/kapal|Kapal laut
+
+# Permainan
+main/suara-siapa|Suara siapa ini?
+main/dengarkan-lagi|Dengarkan lagi, ya!
+main/coba-lagi|Ayo, coba lagi!
+main/cari-pasangan|Cari gambar yang sama!
+main/selesai|Hore! Kamu berhasil!
+
+# Pujian (dipilih acak)
+pujian/hebat|Hebat!
+pujian/pintar|Pintar sekali!
+pujian/benar|Ya, benar!
+pujian/keren|Wah, keren!

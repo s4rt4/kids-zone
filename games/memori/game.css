@@ -1,0 +1,14 @@
+.memori { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 16px var(--tepi) 28px; }
+.memori h1 { min-height: 64px; display: grid; place-items: center; padding: 6px 76px 0; text-align: center; font-size: clamp(24px, 6vmin, 48px); font-weight: 900; }
+.meja { --k: 2; --b: 3; --u: min((100vw - 40px) / var(--k) - 14px, (100dvh - 130px) / var(--b) - 14px, 250px); margin: auto; display: grid; grid-template-columns: repeat(var(--k), var(--u)); gap: 14px; }
+.meja[data-pasang="4"] { --b: 4; } .meja[data-pasang="6"] { --k: 3; --b: 4; }
+@media (min-aspect-ratio: 1/1) { .meja { --k: 3; --b: 2; } .meja[data-pasang="4"] { --k: 4; --b: 2; } .meja[data-pasang="6"] { --k: 4; --b: 3; } }
+@media (min-aspect-ratio: 8/5) { .meja[data-pasang="6"] { --k: 6; --b: 2; } }
+.kartu-memori { position: relative; width: var(--u); height: var(--u); transform-style: preserve-3d; transition: transform .4s; border-radius: 18%; }
+.kartu-memori.buka { transform: rotateY(180deg); }
+.sisi { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 18%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.belakang { background: var(--biru); box-shadow: 0 7px 0 var(--biru-tua); }
+.belakang::before { content: ''; width: 52%; height: 52%; background: #fff; clip-path: polygon(50% 3%, 63% 35%, 98% 38%, 71% 60%, 80% 95%, 50% 76%, 20% 95%, 29% 60%, 2% 38%, 37% 35%); }
+.depan { background: #fff; transform: rotateY(180deg); box-shadow: 0 7px 0 var(--kuning-tua); overflow: hidden; }
+.depan img { width: 90%; height: 90%; object-fit: contain; }
+.cocok .depan { background: var(--hijau); } .cocok .depan img { border-radius: 14%; }
