@@ -9,16 +9,11 @@
     return e;
   };
 
-  // Gambar dari assets/img/{nama}.webp. Selama belum ada, tampil placeholder: emoji atau file SVG.
-  KZ.gambar = (nama, placeholder) => {
+  // Gambar dari assets/img/{nama}.webp. Selama belum ada, tampil emoji pengganti.
+  KZ.gambar = (nama, emoji = '') => {
     const kotak = KZ.el('span.gambar', { 'aria-hidden': 'true' }), img = new Image();
-    const svg = placeholder.endsWith('.svg');
     img.alt = ''; img.draggable = false;
-    img.onerror = () => {
-      img.onerror = null;
-      if (svg) img.src = placeholder;
-      else img.replaceWith(KZ.el('span.emoji', {}, placeholder));
-    };
+    img.onerror = () => img.replaceWith(KZ.el('span.emoji', {}, emoji));
     img.src = `assets/img/${nama}.webp`;
     kotak.append(img);
     return kotak;
@@ -30,13 +25,13 @@
     return img;
   };
 
-  // Latar CSS dulu, lalu diganti gambar bg-{nama}.webp kalau sudah ada
+  // Warna dasar dulu, lalu gambar bg-{nama}.webp setelah selesai dimuat
   KZ.latar = nama => {
     const l = document.getElementById('latar');
     if (l.dataset.nama === nama) return;
     l.dataset.nama = nama; l.className = 'latar-' + nama; l.style.backgroundImage = '';
     const img = new Image();
-    img.onload = () => { if (l.dataset.nama === nama) { l.className = 'latar-gambar'; l.style.backgroundImage = `url("${img.src}")`; } };
+    img.onload = () => { if (l.dataset.nama === nama) l.style.backgroundImage = `url("${img.src}")`; };
     img.src = `assets/img/bg-${nama}.webp`;
   };
 

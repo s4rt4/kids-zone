@@ -1,6 +1,6 @@
 .tebak-suara { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 14px; padding: 16px var(--tepi) 28px; text-align: center; }
 .bintang { display: flex; gap: 6px; min-height: 56px; align-items: center; padding-left: 64px; }
-.bintang i { width: clamp(34px, 7vmin, 50px); aspect-ratio: 1; background: #1d2c5e66; clip-path: polygon(50% 3%, 63% 35%, 98% 38%, 71% 60%, 80% 95%, 50% 76%, 20% 95%, 29% 60%, 2% 38%, 37% 35%); }
+.bintang i { width: clamp(34px, 7vmin, 50px); aspect-ratio: 1; background: #ffffff80; clip-path: polygon(50% 3%, 63% 35%, 98% 38%, 71% 60%, 80% 95%, 50% 76%, 20% 95%, 29% 60%, 2% 38%, 37% 35%); }
 .bintang i.nyala { background: var(--kuning); animation: muncul .5s cubic-bezier(.3, 1.8, .6, 1); }
 @keyframes muncul { from { transform: scale(0) rotate(-90deg); } }
 .tebak-suara h1 { color: #fff; font-size: clamp(30px, 8vmin, 60px); font-weight: 900; }

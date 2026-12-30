@@ -18,23 +18,10 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 h1, h2 { margin: 0; line-height: 1.1; text-wrap: balance; }
 img { display: block; }
 
-/* Latar sementara, diganti gambar bg-*.webp */
-#latar { position: fixed; inset: 0; z-index: -1; }
-.latar-gambar { background: center bottom / cover no-repeat; }
-.latar-hewan { background: radial-gradient(ellipse 60% 26% at 15% 102%, #4dab45 99%, #0000), radial-gradient(ellipse 70% 32% at 88% 104%, #63bf52 99%, #0000), #8fd8f5; }
-.latar-menu { background:
-  radial-gradient(ellipse 60% 26% at 15% 102%, #4dab45 99%, #0000), radial-gradient(ellipse 70% 32% at 88% 104%, #63bf52 99%, #0000), radial-gradient(ellipse 60% 38% at 45% 106%, #86d264 99%, #0000),
-  radial-gradient(ellipse 90px 34px at 14% 17%, #fff 98%, #0000), radial-gradient(circle 38px at 13% 13%, #fff 98%, #0000), radial-gradient(ellipse 110px 36px at 86% 24%, #fff 98%, #0000), radial-gradient(circle 46px at 87% 19%, #fff 98%, #0000), #8fd8f5; }
-.latar-jalan { background:
-  repeating-linear-gradient(90deg, #ffe07a 0 60px, #0000 60px 120px) 0 calc(100% - 175px) / 100% 8px no-repeat, linear-gradient(#0000 calc(100% - 230px), #fff 0 calc(100% - 222px), #59637c 0),
-  linear-gradient(90deg, #f58220 0 14%, #0000 0 18%, #8c56cf 0 30%, #0000 0 36%, #1fa5a0 0 52%, #0000 0 58%, #ec4b3c 0 70%, #0000 0 78%, #2c7fdb 0 94%, #0000 0) 0 calc(100% - 230px) / 100% 24vh no-repeat, #b5e6f9; }
-.latar-rel { background:
-  repeating-linear-gradient(90deg, #8a5a33 0 18px, #0000 18px 44px) 0 calc(100% - 200px) / 100% 16px no-repeat, linear-gradient(#0000 calc(100% - 222px), #59637c 0 calc(100% - 214px), #0000 0),
-  linear-gradient(#0000 calc(100% - 235px), #63bf52 0), radial-gradient(ellipse 40% 34% at 22% 82%, #5b9bb5 99%, #0000), radial-gradient(ellipse 46% 42% at 76% 84%, #7bb4c8 99%, #0000), #c5ecfa; }
-.latar-langit { background: radial-gradient(ellipse 150px 46px at 20% 30%, #fff 98%, #0000), radial-gradient(circle 60px at 18% 25%, #fff 98%, #0000), radial-gradient(ellipse 170px 50px at 80% 18%, #fff 98%, #0000), radial-gradient(circle 66px at 82% 13%, #fff 98%, #0000), radial-gradient(ellipse 130px 40px at 62% 66%, #fff 98%, #0000), #6cc4ef; }
-.latar-laut { background: radial-gradient(circle 24px at 24px 0, #0000 97%, #2c7fdb) 0 calc(100% - 206px) / 48px 24px repeat-x, linear-gradient(#0000 calc(100% - 206px), #2c7fdb 0), radial-gradient(ellipse 130px 46px at 82% calc(100% - 226px), #63bf52 98%, #0000), linear-gradient(#0000 calc(100% - 232px), #4fa3ea 0), #bfeafb; }
-.latar-tebak-suara { background: radial-gradient(ellipse 80% 30% at 50% 104%, #f5a94a 99%, #0000), repeating-linear-gradient(90deg, #7a45bd 0 38px, #8c56cf 38px 76px); }
-.latar-memori { background: radial-gradient(circle 16px, #ffd056 97%, #0000) 0 0 / 90px 90px, radial-gradient(circle 16px, #ffd056 97%, #0000) 45px 45px / 90px 90px, var(--kuning); }
+/* Warna dasar selama gambar bg-*.webp dimuat */
+#latar { position: fixed; inset: 0; z-index: -1; background: #8fd8f5 center bottom / cover no-repeat; }
+#latar.latar-tebak-suara { background-color: #5b2b86; }
+#latar.latar-memori { background-color: #f7dc78; }
 
 /* Papan puzzle kayu */
 .papan { background: var(--kayu); border-radius: 36px; box-shadow: 0 14px 0 var(--kayu-tua), 0 26px 0 #1d2c5e26; }
@@ -60,6 +47,7 @@ img { display: block; }
 
 .menu { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(14px, 4vmin, 36px); padding: 20px var(--tepi) 36px; }
 .menu h1 { font-size: clamp(30px, 7vmin, 58px); font-weight: 900; }
+.menu h1, .kendaraan h1 { paint-order: stroke fill; -webkit-text-stroke: .22em #fff; stroke-linejoin: round; }
 .pilihan { --u: min(35vw, 25vh, 230px); display: grid; grid-template-columns: repeat(2, auto); gap: calc(var(--u) * .14) calc(var(--u) * .2); padding: calc(var(--u) * .2); }
 @media (min-aspect-ratio: 1/1) { .pilihan { --u: min(19vw, 48vh, 240px); grid-template-columns: repeat(4, auto); } }
 .keping-menu { display: grid; justify-items: center; align-content: start; gap: 12px; width: var(--u); border-radius: 28px; }

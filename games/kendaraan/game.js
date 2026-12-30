@@ -1,8 +1,9 @@
-// Dunia Kendaraan: pilih kendaraan, lalu sentuh kendaraannya supaya melompat dan ngebut.
+// Dunia Kendaraan: pilih kendaraan, musik langsung main. Sentuh kendaraannya supaya melompat dan ngebut.
+// Nama tidak diucapkan di sini; pengenalan nama ada di permainan lain.
 KZ.game.kendaraan = wadah => {
   const { el, suara } = KZ, tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let x = 0, laju = 1, jalan = false, bingkai, lalu = 0, kini = null;
-  const gambar = v => KZ.gambar(v.id, `assets/img/placeholder/${v.id}.svg`);
+  const gambar = v => KZ.gambar(v.id, '🚗');
   const badan = el('span.badan'), mobil = el('button.kendaraan-jalan', { onclick: ngebut }, badan);
   const lintasan = el('div.lintasan', {}, mobil), nama = el('h1', { 'aria-live': 'polite' });
   const rem = el('button.tombol.rem', { onclick: () => { suara.klik(); setJalan(!jalan); } });
@@ -21,7 +22,7 @@ KZ.game.kendaraan = wadah => {
     const b = pilihan[KZ.kendaraan.indexOf(v)], g = b.parentElement;
     g.scrollTo({ left: b.offsetLeft - (g.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
     x = -mobil.offsetWidth * .4; laju = 1;
-    suara.ucap('kendaraan/' + v.id, v.nama); setJalan(true);
+    setJalan(true);
   }
   function ngebut() {
     if (!jalan) setJalan(true);
