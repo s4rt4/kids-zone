@@ -20,7 +20,7 @@ kategori/laut|Hewan laut
 kategori/burung|Burung
 kategori/melata|Reptil, katak, dan serangga
 
-# Kendaraan
+# Kendaraan (untuk permainan pengenalan nama, tidak dipakai di Dunia Kendaraan)
 kendaraan/truk|Truk
 kendaraan/kereta|Kereta api
 kendaraan/pesawat|Pesawat terbang
