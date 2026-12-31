@@ -10,6 +10,10 @@ menu/hewan|Dunia Hewan
 menu/kendaraan|Dunia Kendaraan
 menu/tebak-suara|Tebak Suara
 menu/memori|Kartu Memori
+menu/huruf|Dunia Huruf
+menu/angka|Dunia Angka
+menu/bentuk|Dunia Bentuk
+menu/warna|Dunia Warna
 
 # Kategori hewan
 kategori/ternak|Hewan ternak
@@ -36,6 +40,10 @@ main/suara-siapa|Suara siapa ini?
 main/dengarkan-lagi|Dengarkan lagi, ya!
 main/coba-lagi|Ayo, coba lagi!
 main/cari-pasangan|Cari gambar yang sama!
+main/cari|Ayo cari!
+main/ada-berapa|Ada berapa, ya? Ayo hitung!
+main/pasang-bentuk|Pasang bentuknya di lubang yang pas!
+main/pecahkan-balon|Pecahkan balon warna
 main/selesai|Hore! Kamu berhasil!
 
 # Pujian (dipilih acak)
@@ -43,3 +51,93 @@ pujian/hebat|Hebat!
 pujian/pintar|Pintar sekali!
 pujian/benar|Ya, benar!
 pujian/keren|Wah, keren!
+
+# Nama huruf, ditulis sesuai bunyinya
+huruf/a|Huruf A!
+huruf/b|Huruf Be!
+huruf/c|Huruf Ce!
+huruf/d|Huruf De!
+huruf/e|Huruf E!
+huruf/f|Huruf Ef!
+huruf/g|Huruf Ge!
+huruf/h|Huruf Ha!
+huruf/i|Huruf I!
+huruf/j|Huruf Je!
+huruf/k|Huruf Ka!
+huruf/l|Huruf El!
+huruf/m|Huruf Em!
+huruf/n|Huruf En!
+huruf/o|Huruf O!
+huruf/p|Ini huruf P.
+huruf/q|Huruf Ki!
+huruf/r|Huruf Er!
+huruf/s|Huruf Es!
+huruf/t|Huruf Te!
+huruf/u|Huruf U!
+huruf/v|Huruf Fe!
+huruf/w|Huruf We!
+huruf/x|Huruf Eks!
+huruf/y|Huruf Ye!
+huruf/z|Huruf Zet!
+
+# Dunia Huruf: huruf dan contohnya
+untuk/a|A untuk Apel.
+untuk/b|Be untuk Bebek.
+untuk/c|Ce untuk Cendrawasih.
+untuk/d|De untuk Domba.
+untuk/e|E untuk Elang.
+untuk/f|Ef untuk Flaminggo.
+untuk/g|Ge untuk Gajah.
+untuk/h|Ha untuk Harimau.
+untuk/i|I untuk Ikan.
+untuk/j|Je untuk Jerapah.
+untuk/k|Ka untuk Kucing.
+untuk/l|El untuk Lebah.
+untuk/m|Em untuk Monyet.
+untuk/n|En untuk Nanas.
+untuk/o|O untuk Orangutan.
+untuk/p|Pe untuk Panda.
+untuk/q|Ki untuk Quokka.
+untuk/r|Er untuk Rusa.
+untuk/s|Es untuk Sapi.
+untuk/t|Te untuk Tikus.
+untuk/u|U untuk Ular.
+untuk/v|Fe untuk Vas.
+untuk/w|We untuk Walrus.
+untuk/x|Eks untuk Xilofon.
+untuk/y|Ye untuk Yoyo.
+untuk/z|Zet untuk Zebra.
+
+# Angka
+angka/1|Satu
+angka/2|Dua
+angka/3|Tiga
+angka/4|Empat
+angka/5|Lima
+angka/6|Enam
+angka/7|Tujuh
+angka/8|Delapan
+angka/9|Sembilan
+angka/10|Sepuluh
+
+# Bentuk
+bentuk/lingkaran|Lingkaran
+bentuk/persegi|Persegi
+bentuk/segitiga|Segitiga
+bentuk/persegi-panjang|Persegi panjang
+bentuk/bintang|Bintang
+bentuk/hati|Hati
+bentuk/oval|Bentuk oval
+bentuk/belah-ketupat|Belah ketupat
+
+# Warna
+warna/merah|Merah
+warna/oranye|Oranye!
+warna/kuning|Kuning
+warna/hijau|Hijau
+warna/biru|Biru
+warna/ungu|Ungu
+warna/merah-muda|Merah muda
+warna/cokelat|Cokelat
+warna/hitam|Hitam
+warna/putih|Putih
