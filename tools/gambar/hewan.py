@@ -1,6 +1,7 @@
 """assets-mentah/hewan/{id}_v1.png dan _v2.png -> assets/hewan/*.webp (800 px) dan assets/hewan/kecil/*_v1.webp (360 px).
 Tiap pasangan dipotong dengan kotak yang sama supaya hewannya tidak bergeser saat mulutnya terbuka.
-Jalankan dari mana saja: python tools/gambar/hewan.py   (perlu Pillow)"""
+Semua: python tools/gambar/hewan.py   Tertentu saja: python tools/gambar/hewan.py bebek sapi   (perlu Pillow)"""
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image
@@ -20,5 +21,5 @@ def olah(f1):
         i.resize((800, 800), Image.LANCZOS).save(HEWAN / f"{nama}_v{v}.webp", quality=82, method=6)
         if v == 1: i.resize((360, 360), Image.LANCZOS).save(HEWAN / "kecil" / f"{nama}_v1.webp", quality=65, alpha_quality=60, method=6)
 
-with ThreadPoolExecutor(6) as p: hasil = list(p.map(olah, sorted(MENTAH.glob("*_v1.png"))))
+with ThreadPoolExecutor(6) as p: hasil = list(p.map(olah, [MENTAH / f"{n}_v1.png" for n in sys.argv[1:]] or sorted(MENTAH.glob("*_v1.png"))))
 print(len(hasil), "hewan;", *filter(None, hasil), sep="\n")
