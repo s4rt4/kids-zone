@@ -11,4 +11,4 @@
 .belakang::before { content: ''; width: 52%; height: 52%; background: #fff; clip-path: polygon(50% 3%, 63% 35%, 98% 38%, 71% 60%, 80% 95%, 50% 76%, 20% 95%, 29% 60%, 2% 38%, 37% 35%); }
 .depan { background: #fff; transform: rotateY(180deg); box-shadow: 0 7px 0 var(--kuning-tua); overflow: hidden; }
 .depan img { width: 90%; height: 90%; object-fit: contain; }
-.cocok .depan { background: var(--hijau); } .cocok .depan img { border-radius: 14%; }
+.cocok .depan { background: var(--hijau); }

@@ -8,6 +8,7 @@ KZ.game.hewan = wadah => {
 
   function pilih(k) {
     kat = k; judul.textContent = k.nama;
+    wadah.style.setProperty('--w', `var(--${k.warna})`); // warna lembut di belakang hewan
     tab.forEach((t, i) => t.setAttribute('aria-pressed', KZ.kategori[i] === k));
     kisi.replaceChildren(...Object.keys(k.hewan).map(id => {
       return el('button.kartu', { onclick: () => tampil(id) }, fotoKecil(id, true), el('span', {}, k.hewan[id]));

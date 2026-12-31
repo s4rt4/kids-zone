@@ -1,7 +1,7 @@
 // Menyimpan file di perangkat: kunjungan berikutnya langsung tampil, juga tanpa internet.
 // Halaman, kode, dan font (semua yang disebut index.html) diperbarui sekaligus, jadi versinya tidak tercampur.
 // Gambar dan suara disimpan saat pertama dipakai, lalu dicek ulang kalau sudah lebih dari sehari.
-const NAMA = 'kids-zone', SEHARI = 864e5, AWAL = new URL('./', self.location).href;
+const NAMA = 'kids-zone-2', SEHARI = 864e5, AWAL = new URL('./', self.location).href;
 
 const ambil = async (url, opsi) => {
   try { return await fetch(url, opsi); } catch { return fetch(url, opsi); } // coba sekali lagi
@@ -53,7 +53,11 @@ async function layani(e, url, aset) {
 }
 
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(segarkan()); });
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+// Kalau banyak gambar diganti sekaligus, naikkan angka di NAMA: simpanan lama dihapus, jadi gambarnya tidak tercampur
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  for (const n of await caches.keys()) if (n.startsWith('kids-zone') && n !== NAMA) await caches.delete(n);
+  await self.clients.claim();
+})()));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || !u.href.startsWith(AWAL)) return;
