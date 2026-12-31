@@ -7,7 +7,7 @@
     const warna = ['merah', 'kuning', 'biru', 'hijau', 'ungu', 'jingga', 'toska', 'merah'];
     let i = 0;
     const kata = k => el('span.kata', {}, [...k].map(h => {
-      const lubang = el('span.lubang', {}, el('span.huruf', { style: `--w:var(--${warna[i]});--t:var(--${warna[i]}-tua);--i:${i}` }, h));
+      const lubang = el('span.lubang', {}, el('span.ubin', { style: `--w:var(--${warna[i]});--t:var(--${warna[i]}-tua);--i:${i}` }, h));
       i++; return lubang;
     }));
     app.replaceChildren(el('div.splash', {},
@@ -32,7 +32,7 @@
           await Promise.race([suara.ucap('menu/' + m.id, m.nama), KZ.tunggu(1500)]);
           if (b.isConnected) location.hash = '#/' + m.id;
         } },
-          el(`span.lubang.bentuk-${n}`, {}, el('span.keping', {}, gambar('menu-' + m.id, m.emoji))), el('span.nama', {}, m.nama));
+          el(`span.lubang.bentuk-${n % 4}`, {}, el('span.keping', {}, gambar('menu-' + m.id, m.emoji))), el('span.nama', {}, m.nama));
         return b;
       }))));
   }
