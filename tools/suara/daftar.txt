@@ -39,6 +39,8 @@ kendaraan/kapal|Kapal laut
 main/suara-siapa|Suara siapa ini?
 main/dengarkan-lagi|Dengarkan lagi, ya!
 main/coba-lagi|Ayo, coba lagi!
+main/hampir|Hampir benar, coba lagi!
+main/tidak-apa|Tidak apa-apa, ayo coba lagi!
 main/cari-pasangan|Cari gambar yang sama!
 main/cari|Ayo cari!
 main/ada-berapa|Ada berapa, ya? Ayo hitung!
@@ -51,6 +53,22 @@ pujian/hebat|Hebat!
 pujian/pintar|Pintar sekali!
 pujian/benar|Ya, benar!
 pujian/keren|Wah, keren!
+pujian/luar-biasa|Luar biasa!
+pujian/kamu-hebat|Kamu hebat!
+pujian/bagus|Bagus sekali!
+pujian/tepat|Tepat sekali!
+pujian/mantap|Mantap!
+pujian/wow|Wow, kamu pintar!
+pujian/betul|Yeay, betul!
+pujian/jempol|Dua jempol untuk kamu!
+pujian/asyik|Asyik, kamu bisa!
+pujian/tepuk-tangan|Ayo tepuk tangan!
+pujian/jago|Wah, kamu jago!
+pujian/cerdas|Kamu cerdas sekali!
+pujian/hore|Hore, benar!
+pujian/bintang|Kamu bintangnya!
+pujian/bangga|Aku bangga padamu!
+pujian/teruskan|Bagus, teruskan ya!
 
 # Nama huruf, ditulis sesuai bunyinya
 huruf/a|Huruf A!

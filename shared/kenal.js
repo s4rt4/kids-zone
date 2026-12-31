@@ -56,7 +56,7 @@
         el('div.pilihan-kuis', {}, KZ.acak(s.opsi).map(o => {
           const b = el('button.petak', { 'aria-label': o.label, style: o.gaya, onclick: async () => {
             if (terjawab) return;
-            if (!o.benar) { b.disabled = true; suara.salah(); await suara.ucap('main/coba-lagi', 'Ayo, coba lagi!'); return; }
+            if (!o.benar) { b.disabled = true; suara.salah(); await suara.cobaLagi(); return; }
             terjawab = true; b.classList.add('betul'); nomor++; suara.benar(); atas.replaceChildren(KZ.bintang(jumlah, nomor));
             await s.jawab(); if (!hidup) return;
             await suara.puji(); if (!hidup) return;

@@ -64,12 +64,24 @@
     if (document.hidden) { diam(); hentiMusik(); }
   });
 
+  // Diacak seperti mengocok kartu: semua terpakai dulu sebelum ada yang terulang, dan tidak pernah sama berturut-turut
+  const tumpukan = {};
+  function giliran(nama, daftar) {
+    const t = tumpukan[nama] = tumpukan[nama] || { sisa: [], lalu: null };
+    if (!t.sisa.length) {
+      t.sisa = KZ.acak(Object.keys(daftar));
+      if (t.sisa[t.sisa.length - 1] === t.lalu) t.sisa.reverse();
+    }
+    return t.lalu = t.sisa.pop();
+  }
+
   KZ.suara = {
     bukaKunci, diam, putar, putarMusik, hentiMusik,
     ucap: (nama, teks) => putar(`assets/suara/${nama}.mp3`, teks),
     namaHewan: id => putar(`assets/hewan/${id}_v1.mp3`, KZ.namaHewan[id]),
     suaraHewan: id => putar(`assets/hewan/${id}_v2.mp3`),
-    puji() { const k = Object.keys(KZ.pujian), p = k[Math.floor(Math.random() * k.length)]; return this.ucap('pujian/' + p, KZ.pujian[p]); },
+    puji() { const p = giliran('puji', KZ.pujian); return this.ucap('pujian/' + p, KZ.pujian[p]); },
+    cobaLagi() { const c = giliran('coba', KZ.cobaLagi); return this.ucap('main/' + c, KZ.cobaLagi[c]); },
     klik: () => nada([[520, 0, .12]], 'triangle'),
     benar: () => nada([[523, 0, .2], [659, .1, .2], [784, .2, .35]], 'triangle'),
     salah: () => nada([[300, 0, .18], [250, .13, .25]]),

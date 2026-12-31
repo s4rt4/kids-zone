@@ -40,8 +40,34 @@ KZ.menu = [
   { id: 'warna', nama: 'Dunia Warna', warna: 'merah', emoji: '🎨' },
 ];
 
-// Harus sama dengan bagian pujian/ di tools/suara/daftar.txt
-KZ.pujian = { hebat: 'Hebat!', pintar: 'Pintar sekali!', benar: 'Ya, benar!', keren: 'Wah, keren!' };
+// Teksnya harus sama dengan pujian/ dan main/ di tools/suara/daftar.txt
+KZ.pujian = {
+  'hebat': 'Hebat!',
+  'pintar': 'Pintar sekali!',
+  'benar': 'Ya, benar!',
+  'keren': 'Wah, keren!',
+  'luar-biasa': 'Luar biasa!',
+  'kamu-hebat': 'Kamu hebat!',
+  'bagus': 'Bagus sekali!',
+  'tepat': 'Tepat sekali!',
+  'mantap': 'Mantap!',
+  'wow': 'Wow, kamu pintar!',
+  'betul': 'Yeay, betul!',
+  'jempol': 'Dua jempol untuk kamu!',
+  'asyik': 'Asyik, kamu bisa!',
+  'tepuk-tangan': 'Ayo tepuk tangan!',
+  'jago': 'Wah, kamu jago!',
+  'cerdas': 'Kamu cerdas sekali!',
+  'hore': 'Hore, benar!',
+  'bintang': 'Kamu bintangnya!',
+  'bangga': 'Aku bangga padamu!',
+  'teruskan': 'Bagus, teruskan ya!',
+};
+KZ.cobaLagi = {
+  'coba-lagi': 'Ayo, coba lagi!',
+  'hampir': 'Hampir benar, coba lagi!',
+  'tidak-apa': 'Tidak apa-apa, ayo coba lagi!',
+};
 
 // Dunia Huruf. Halaman belajar: assets/img/huruf-{a}.webp dan assets/suara/untuk/{a}.mp3.
 // Untuk soal tanpa hurufnya: hewan = gambar hewan, gambar = assets/img/benda-{gambar}.webp.

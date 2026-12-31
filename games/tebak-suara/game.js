@@ -22,7 +22,7 @@ KZ.game['tebak-suara'] = wadah => {
         if (terjawab) return;
         if (id !== benar) {
           b.disabled = true; suara.salah();
-          if (await suara.ucap('main/coba-lagi', 'Ayo, coba lagi!') && hidup && !terjawab) bunyikan();
+          if (await suara.cobaLagi() && hidup && !terjawab) bunyikan();
           return;
         }
         terjawab = true; b.classList.add('betul'); nomor++; gambarBintang(); suara.benar();
