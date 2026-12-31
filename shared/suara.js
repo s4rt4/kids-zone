@@ -12,6 +12,7 @@
   }
 
   function diam() { if (henti) henti(); }
+  const berbunyi = () => !!henti && (suara.currentTime > 0 || !!(window.speechSynthesis && speechSynthesis.speaking));
 
   // Putar satu file. Selesai dengan true, atau false kalau dipotong suara lain.
   // Kalau file belum ada dan `teks` diberikan, browser yang mengucapkannya.
@@ -76,7 +77,7 @@
   }
 
   KZ.suara = {
-    bukaKunci, diam, putar, putarMusik, hentiMusik,
+    bukaKunci, diam, berbunyi, putar, putarMusik, hentiMusik,
     ucap: (nama, teks) => putar(`assets/suara/${nama}.mp3`, teks),
     namaHewan: id => putar(`assets/hewan/${id}_v1.mp3`, KZ.namaHewan[id]),
     suaraHewan: id => putar(`assets/hewan/${id}_v2.mp3`),

@@ -21,7 +21,16 @@
         } }, 'Ayo main!'))));
   }
 
+  // Ambil suara nama permainan lebih dulu, satu per satu, supaya langsung berbunyi saat disentuh
+  let disiapkan = false;
+  async function siapkanSuara() {
+    if (disiapkan || !location.protocol.startsWith('http')) return;
+    disiapkan = true;
+    for (const m of KZ.menu) try { await (await fetch(`assets/suara/menu/${m.id}.mp3`)).blob(); } catch { /* nanti dimuat saat disentuh */ }
+  }
+
   function menu() {
+    siapkanSuara();
     KZ.latar('menu');
     let dipilih = false;
     app.replaceChildren(el('div.menu', {}, el('h1', {}, 'Mau main apa?'),
@@ -29,7 +38,9 @@
         const b = el('button.keping-menu', { style: `--w:var(--${m.warna});--t:var(--${m.warna}-tua)`, onclick: async () => {
           if (dipilih) return;
           dipilih = true; b.classList.add('angkat'); suara.klik();
-          await Promise.race([suara.ucap('menu/' + m.id, m.nama), KZ.tunggu(1500)]);
+          // Tunggu sampai ucapannya habis. Kalau internet macet, tetap masuk: 2,5 detik belum berbunyi, atau 6 detik belum selesai
+          const habis = suara.ucap('menu/' + m.id, m.nama);
+          await Promise.race([habis, KZ.tunggu(2500).then(() => suara.berbunyi() ? habis : null), KZ.tunggu(6000)]);
           if (b.isConnected) location.hash = '#/' + m.id;
         } },
           el(`span.lubang.bentuk-${n % 4}`, {}, el('span.keping', {}, gambar('menu-' + m.id, m.emoji))), el('span.nama', {}, m.nama));
